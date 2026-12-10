@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X&amp;Y</title>
+<meta name="claude:search" content="Landningssida för X&amp;Y (X och Y), en immersiv upplevelse om yrkesval för årskurs 8–9 i fyra valv. Mörk, retrodigital stil med orange text, videoklipp och foton från tester, plus en intresseanmälan för skolor, SYV och företag. Liknar en kampanjsida eller utställningssajt.">
+<meta name="description" content="X&Y är en immersiv upplevelse om yrkesmatchning och framtida yrkesval för årskurs 8–9. Turnerar i Dalarna och Innlandet från hösten 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"XY Oswald";src:url("media/oswald.woff2") format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"XY Plex Mono";src:url("media/plexmono-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"XY Plex Mono";src:url("media/plexmono-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  /* riggens palett (station-kit crt.css + Bron-filmen) */
+  --bg:#05100b; --bg2:#08170f; --panel:#0c1d14; --edge:#1f3326;
+  --amber:#ff9500; --amber-dim:#b8690f; --amber-soft:#c99a5b;
+  --ink:#f5f5f0; --ink2:#c9c2ae; --ink3:#8b8774;
+  --paper:#f3ead8; --paper2:#d9ccb0; --paper-ink:#2c3320; --stamp:#9a3a2a;
+  /* lagfärgerna */
+  --tek:#ff5a3c; --dip:#7ad14f; --dri:#e8c020; --for:#4aa3ff;
+
+  --f-rubrik:"XY Oswald","Oswald","Arial Narrow",sans-serif;
+  --f-mono:"XY Plex Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --f-retro:"VT323","Courier New",ui-monospace,monospace;
+
+  --maxw:1180px;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-io:cubic-bezier(0.77,0,0.175,1);
+  --fund-h:56px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-mono);font-size:17px;line-height:1.6;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+@media (max-width:640px){.wrap{padding:0 16px}body{font-size:16px}}
+
+/* ---------- typografi ---------- */
+.kicker{font-family:var(--f-retro);font-size:22px;letter-spacing:.06em;color:var(--amber);text-transform:uppercase;line-height:1.2}
+.kicker::before{content:"> ";opacity:.7}
+h1,h2,h3{font-family:var(--f-rubrik);font-weight:600;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+h1{font-size:clamp(42px,6vw,88px)}
+h2{font-size:clamp(34px,5vw,64px);margin:.35em 0 .5em}
+h3{font-size:24px;letter-spacing:.02em}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:60ch}
+.lead + .lead{margin-top:1em}
+.amber{color:var(--amber)}
+
+/* ---------- finansiärsremsa ---------- */
+.fundbar{position:sticky;top:0;z-index:50;height:var(--fund-h);background:var(--paper);color:var(--paper-ink);
+  display:flex;align-items:center;justify-content:center;gap:22px;padding:0 16px;
+  font-family:var(--f-mono);font-size:13px;border-bottom:1px solid var(--paper2)}
+.fundbar b{font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:11px;color:#5a5a48}
+.fundbar img{height:30px;width:auto}
+.fundbar .txt-logo{font-weight:700;font-size:13px;white-space:nowrap}
+.fundbar .sep{opacity:.35}
+@media (max-width:760px){.fundbar{gap:12px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.fundbar::-webkit-scrollbar{display:none}.fundbar img{height:24px}.fundbar>*{flex:none}}
+@media (max-width:480px){.fundbar{gap:10px;justify-content:flex-start}.fundbar b,.fundbar .sep{display:none}.fundbar img{height:20px}.fundbar .txt-logo{font-size:11px}}
+
+/* ---------- nav ---------- */
+.nav{position:absolute;top:var(--fund-h);left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 24px}
+.brand{font-family:var(--f-rubrik);font-weight:700;font-size:30px;letter-spacing:.02em;text-decoration:none}
+.brand span{color:var(--amber)}
+@media (max-width:640px){.nav{padding:14px 16px}}
+
+/* ---------- knappar ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-rubrik);font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase;
+  padding:14px 24px;border-radius:4px;text-decoration:none;border:1.5px solid var(--amber);cursor:pointer;
+  transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease}
+.btn:active{transform:scale(.97)}
+.btn-fill{background:var(--amber);color:#1a0f00}
+.btn-ghost{background:transparent;color:var(--amber)}
+.btn-sm{padding:9px 16px;font-size:14px}
+@media (hover:hover) and (pointer:fine){.btn-fill:hover{background:#ffab33}.btn-ghost:hover{background:rgba(255,149,0,.12)}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:calc(100svh - var(--fund-h));display:flex;align-items:flex-end;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(5,16,11,.55) 0%,rgba(5,16,11,0) 26%,rgba(5,16,11,.25) 52%,rgba(5,16,11,.94) 100%)}
+.scan{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.18;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.6) 0 1px,transparent 1px 3px)}
+.hero .wrap{position:relative;z-index:2;padding-top:120px;padding-bottom:9vh;width:100%}
+.tag-real{position:absolute;z-index:3;left:24px;bottom:28px;font-family:var(--f-retro);font-size:18px;letter-spacing:.06em;color:var(--ink2);text-transform:uppercase}
+.hero h1{max-width:15ch;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+@media (max-width:900px){.tag-real{display:none}}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .lead{color:var(--ink);margin-top:22px;max-width:52ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+
+/* ---------- sektioner ---------- */
+section{position:relative;padding:120px 0}
+@media (max-width:640px){section{padding:80px 0}}
+.rule{height:1px;background:var(--edge)}
+
+/* vad */
+.vad-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mosaic figure{overflow:hidden;border-radius:4px;background:var(--panel);aspect-ratio:3/4}
+.mosaic figure:nth-child(2){transform:translateY(40px)}
+.mosaic figure:nth-child(4){transform:translateY(40px)}
+.mosaic img,.mosaic video{width:100%;height:100%;object-fit:cover}
+.valv-row{display:flex;gap:8px;margin-top:34px;flex-wrap:wrap}
+.valv{font-family:var(--f-retro);font-size:20px;letter-spacing:.05em;padding:4px 12px 2px;border:1.5px solid currentColor;border-radius:3px;text-transform:uppercase}
+@media (max-width:900px){.vad-grid{grid-template-columns:1fr;gap:56px}}
+
+/* storyn */
+.story{background:var(--bg2);border-block:1px solid var(--edge)}
+.story-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
+.story p.lead{color:var(--ink)}
+.story .twist{margin-top:1.2em;padding-left:18px;border-left:2px solid var(--amber);color:var(--amber-soft);font-size:clamp(17px,1.6vw,20px)}
+.screens{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.crt{position:relative;background:#000;border:10px solid #1b1d18;border-radius:14px;box-shadow:0 0 0 1px #2c3320,inset 0 0 40px rgba(0,0,0,.8),0 20px 50px rgba(0,0,0,.5);overflow:hidden;aspect-ratio:16/9}
+.crt video{width:100%;height:100%;object-fit:cover}
+.crt::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.55) 100%)}
+.crt.big{grid-column:1/-1}
+.crt-label{font-family:var(--f-retro);font-size:17px;color:var(--ink3);margin-top:6px;letter-spacing:.05em}
+@media (max-width:900px){.story-grid{grid-template-columns:1fr;gap:48px}}
+
+/* kliv in / kliv ut */
+.kliv-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:6px;overflow:hidden;border:1px solid var(--edge)}
+.kliv-col{position:relative;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:40px}
+.kliv-col .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kliv-col.in::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,16,11,.2),rgba(5,16,11,.92))}
+.kliv-col.ut{background:var(--paper);color:var(--paper-ink)}
+.kliv-col>*:not(.bgimg){position:relative;z-index:2}
+.kliv-col .step{font-family:var(--f-retro);font-size:22px;letter-spacing:.08em;text-transform:uppercase}
+.kliv-col.in .step{color:var(--amber)}
+.kliv-col.ut .step{color:var(--stamp)}
+.kliv-col h3{font-size:clamp(30px,3.4vw,44px);margin:.2em 0 .5em}
+.kliv-col p{max-width:44ch}
+.kliv-col.in p{color:var(--ink2)}
+.kort{align-self:flex-end;margin-bottom:auto;width:190px;background:#fbf6ea;border:1px solid var(--paper2);border-radius:3px;padding:16px 14px;transform:rotate(3deg);box-shadow:0 14px 30px rgba(44,51,32,.18);font-size:11px;color:#5a5a48}
+.kort b{display:block;font-family:var(--f-rubrik);font-size:18px;color:var(--paper-ink);text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px}
+.kort .line{height:1px;background:var(--paper2);margin:9px 0}
+.kort .stmp{display:inline-block;margin-top:6px;font-family:var(--f-rubrik);font-size:15px;color:var(--stamp);border:2px solid var(--stamp);padding:0 7px;transform:rotate(-6deg);text-transform:uppercase}
+.foretag{margin-top:28px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:22px 26px;border:1px dashed var(--amber-dim);border-radius:4px}
+.foretag p{flex:1;min-width:240px;color:var(--ink2)}
+.foretag b{color:var(--ink);font-weight:700}
+@media (max-width:900px){.kliv-grid{grid-template-columns:1fr}.kliv-col{min-height:440px;padding:28px}.kort{width:160px;margin-bottom:28px}}
+
+/* praktiskt */
+.prakt-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:4px;overflow:hidden;margin-top:30px}
+.fact{background:var(--bg);padding:20px 22px}
+.fact .k{font-family:var(--f-retro);font-size:19px;color:var(--amber);letter-spacing:.06em;text-transform:uppercase}
+.fact .v{font-family:var(--f-rubrik);font-size:24px;text-transform:uppercase;letter-spacing:.02em;line-height:1.15;margin:4px 0 4px}
+.fact .d{font-size:14px;color:var(--ink3)}
+.rigg{position:relative}
+.rigg .plan{background:radial-gradient(ellipse at 50% 55%,#13261b 0%,var(--bg) 70%);border-radius:6px;padding:20px}
+.rigg .photo{position:absolute;width:34%;right:-10px;bottom:-30px;border:6px solid var(--paper);border-radius:3px;transform:rotate(3deg);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.rigg .cap{font-family:var(--f-retro);font-size:17px;color:var(--ink3);margin-top:10px;letter-spacing:.05em}
+@media (max-width:900px){.prakt-grid{grid-template-columns:1fr}.rigg .photo{width:38%;right:0;bottom:-20px}}
+@media (max-width:520px){.facts{grid-template-columns:1fr}}
+
+/* delta */
+.delta{background:var(--bg2);border-block:1px solid var(--edge)}
+.ingangar{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:36px 0 48px}
+.ingang{text-align:left;font:inherit;color:inherit;background:var(--panel);border:1.5px solid var(--edge);border-radius:4px;padding:24px 22px;cursor:pointer;
+  transition:transform 160ms var(--ease-out),border-color 200ms ease,background-color 200ms ease}
+.ingang:active{transform:scale(.98)}
+.ingang .who{font-family:var(--f-retro);font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.ingang h3{margin:6px 0 8px}
+.ingang p{font-size:15px;color:var(--ink2)}
+.ingang[aria-pressed="true"]{border-color:var(--amber);background:#1a1a0c}
+.ingang:nth-child(1) .who{color:var(--dri)}
+.ingang:nth-child(2) .who{color:var(--for)}
+.ingang:nth-child(3) .who{color:var(--dip)}
+@media (hover:hover) and (pointer:fine){.ingang:hover{border-color:var(--amber-dim)}}
+@media (max-width:820px){.ingangar{grid-template-columns:1fr}}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+label{display:flex;flex-direction:column;gap:6px;font-family:var(--f-retro);font-size:19px;letter-spacing:.05em;color:var(--amber-soft);text-transform:uppercase}
+input,select,textarea{font:inherit;font-family:var(--f-mono);font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--edge);border-radius:3px;padding:12px 14px;text-transform:none;letter-spacing:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber)}
+textarea{min-height:110px;resize:vertical}
+.full{grid-column:1/-1}
+.form-note{font-size:13px;color:var(--ink3)}
+.form-msg{font-family:var(--f-retro);font-size:20px;color:var(--amber)}
+@media (max-width:640px){form{grid-template-columns:1fr}}
+
+/* macho */
+.macho{background:var(--paper);color:var(--paper-ink)}
+.macho .kicker{color:var(--stamp)}
+.macho h2{color:var(--paper-ink)}
+.macho .lead{color:#4a4232}
+.macho-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:64px}
+.mal{list-style:none;counter-reset:m}
+.mal li{counter-increment:m;position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--paper2)}
+.mal li::before{content:counter(m,decimal-leading-zero);position:absolute;left:0;top:13px;font-family:var(--f-retro);font-size:22px;color:var(--stamp)}
+.siffror{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.siffra{border:1.5px solid var(--paper2);border-radius:3px;padding:14px 16px}
+.siffra .n{font-family:var(--f-rubrik);font-size:34px;line-height:1}
+.siffra .t{font-size:13px;color:#5a5a48}
+.logos{display:flex;flex-wrap:wrap;gap:34px;align-items:center;margin-top:64px;padding-top:34px;border-top:1px solid var(--paper2)}
+.logos img{height:46px;width:auto}
+.logos .txt-logo{font-weight:700;font-size:15px}
+.logos .grp{display:flex;flex-direction:column;gap:12px}
+.logos .grp small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5a5a48}
+.logos .row{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+@media (max-width:900px){.macho-grid{grid-template-columns:1fr;gap:40px}}
+
+footer{background:var(--paper);color:#5a5a48;font-size:13px;padding:0 0 40px}
+
+/* ---------- avslöjanden vid scroll ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:60ms}.reveal[data-d="2"]{transition-delay:120ms}.reveal[data-d="3"]{transition-delay:180ms}
+.wipe{clip-path:inset(0 0 100% 0);transition:clip-path 900ms var(--ease-io)}
+.wipe.in{clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{transform:none;transition:opacity 300ms ease}
+  .wipe{clip-path:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="fundbar" role="contentinfo" aria-label="Framtaget av och finansiärer">
+  <b>Framtaget av</b>
+  <img src="media/logo-2047.png" alt="2047 Science Center">
+  <span class="sep">·</span>
+  <img src="media/logo-vitensenteret.png" alt="Vitensenteret Innlandet">
+  <span class="sep bar">|</span>
+  <b>Med stöd från</b>
+  <img src="media/logo-interreg.png" alt="Interreg Sverige–Norge, Europeiska unionen">
+  <span class="sep">·</span>
+  <img src="media/logo-region-dalarna.png" alt="Region Dalarna">
+  <span class="sep">·</span>
+  <span class="txt-logo">Innlandet fylkeskommune</span>
+</div>
+
+<!-- 1. HERO -->
+<header class="hero">
+  <video autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true">
+    <source src="media/hero.mp4" type="video/mp4">
+  </video>
+  <div class="scan"></div>
+  <nav class="nav">
+    <a class="brand" href="#">X<span>&amp;</span>Y</a>
+    <a class="btn btn-ghost btn-sm" href="#delta">Ta emot X&amp;Y</a>
+  </nav>
+  <div class="tag-real" aria-hidden="true">// Riktiga bilder från testerna</div>
+  <div class="wrap">
+    <div>
+      <div class="kicker">X&amp;Y · yrkesmatchning för årskurs 8–9</div>
+      <h1 style="margin-top:14px">Kliv in i en&nbsp;annan&nbsp;värld. <em>Kliv ut</em> med fler&nbsp;vägar.</h1>
+      <p class="lead">X&amp;Y är en immersiv upplevelse om yrkesmatchning och framtida yrkesval för årskurs 8–9. Den finns för skolor i Dalarna och Innlandet från hösten 2027 till och med 2028, hos er eller hos oss.</p>
+      <div class="ctas">
+        <a class="btn btn-fill" href="#delta">Ta emot X&amp;Y →</a>
+        <a class="btn btn-ghost" href="#vad">Se hur det går till</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 2. VAD ÄR X&Y -->
+<section id="vad">
+  <div class="wrap vad-grid">
+    <div>
+      <div class="kicker reveal">Vad är X&amp;Y</div>
+      <h2 class="reveal" data-d="1">En immersiv upplevelse i fyra valv</h2>
+      <p class="lead reveal" data-d="2">I 60–90 minuter är klassen rekryter i en annan tid, på en annan plats.</p>
+      <p class="lead reveal" data-d="2">Alla har en roll som behövs. Här finns inga rätta svar att plugga in, bara uppgifter att ta sig an. Ingen vet hur yrkena fungerar i den här världen, så eleverna provar sig fram utan att tänka på vem som brukar göra vad.</p>
+      <div class="valv-row reveal" data-d="3" aria-label="Valvets fyra arbetslag">
+        <span class="valv" style="color:var(--tek)">Teknologerna</span>
+        <span class="valv" style="color:var(--dip)">Diplomatkåren</span>
+        <span class="valv" style="color:var(--dri)">Driften</span>
+        <span class="valv" style="color:var(--for)">Forskningslaget</span>
+      </div>
+    </div>
+    <div class="mosaic">
+      <figure class="wipe"><img src="media/foto-portalen.jpg" alt="Två elever vid en station i valvet" loading="lazy"></figure>
+      <figure class="wipe"><video src="media/film-horlurar.mp4" autoplay muted loop playsinline aria-label="Elever med hörlurar löser en uppgift tillsammans"></video></figure>
+      <figure class="wipe"><img src="media/foto-undersokningen.jpg" alt="En grupp lutar sig över bordet i Undersökningen" loading="lazy"></figure>
+      <figure class="wipe"><img src="media/foto-reaktorskarm.jpg" alt="Elever framför reaktorkärnans skärm i mörkret" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 3. STORYN -->
+<section class="story" id="storyn">
+  <div class="wrap story-grid">
+    <div>
+      <div class="kicker reveal">Storyn</div>
+      <h2 class="reveal" data-d="1">Välkommen till Valvet</h2>
+      <p class="lead reveal" data-d="2">Om några år har en pandemi tvingat samhället under jord. I Valvet börjar allt om från noll: nya arbetslag ska bildas och varje roll behövs.</p>
+      <p class="lead reveal" data-d="2">Klassen anländer som nya rekryter och roterar mellan valven för att testas och matchas. Till sist säger VALdi var var och en hör hemma.</p>
+      <p class="twist reveal" data-d="3">Och i slutet väntar en vändning som får dem att se sina val med nya ögon.</p>
+    </div>
+    <div>
+      <div class="screens">
+        <div class="crt big wipe"><video src="media/skarm-sager-var.mp4" autoplay muted loop playsinline aria-label="VALdi på skärmen: I slutet säger jag var ni hör hemma"></video></div>
+        <div class="crt wipe"><video src="media/skarm-fyra-valv.mp4" autoplay muted loop playsinline aria-label="Fyra valv, och ett av dem är ert"></video></div>
+        <div class="crt wipe"><video src="media/skarm-uv.mp4" autoplay muted loop playsinline aria-label="UV-ljus mot ett skåp i valvet"></video></div>
+      </div>
+      <div class="crt-label">// Det eleverna ser på skärmarna i valvet</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. KLIV IN, KLIV UT -->
+<section id="kliv">
+  <div class="wrap">
+    <div class="kicker reveal">Efter upplevelsen</div>
+    <h2 class="reveal" data-d="1">Kliv in. Kliv ut.</h2>
+    <div class="kliv-grid reveal" data-d="2">
+      <div class="kliv-col in">
+        <img class="bgimg" src="media/foto-reaktorn.jpg" alt="" loading="lazy">
+        <div class="step">01 · Kliv in</div>
+        <h3>Testa yrken i en annan värld</h3>
+        <p>I valvet prövar eleverna roller och uppgifter de kanske aldrig hade valt hemma: utan de vanliga föreställningarna om vem som passar var.</p>
+      </div>
+      <div class="kliv-col ut">
+        <div class="kort" aria-hidden="true">
+          <b>Ert kort</b>
+          <div class="line"></div>Valv ______________
+          <div class="line"></div>Roll ______________
+          <div class="line"></div>
+          <span class="stmp">Matchad</span>
+        </div>
+        <div class="step">02 · Kliv ut</div>
+        <h3>Jämför med riktiga yrken</h3>
+        <p>När upplevelsen är slut kliver eleverna ut ur Valvet. Tillsammans med sin SYV jämför de rollerna de just provat med riktiga yrken och arbetsplatser i Dalarna och Innlandet.</p>
+      </div>
+    </div>
+    <div class="foretag reveal">
+      <p><b>Är ni ett företag i regionen?</b> Era yrken och yrkesroller kan bli det eleverna kliver ut till.</p>
+      <a class="btn btn-ghost btn-sm" href="#delta" data-ingang="foretag">Medverka →</a>
+    </div>
+  </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- 5. VAR, NÄR, HUR -->
+<section id="praktiskt">
+  <div class="wrap prakt-grid">
+    <div>
+      <div class="kicker reveal">Var, när, hur</div>
+      <h2 class="reveal" data-d="1">Hos er eller hos oss</h2>
+      <p class="lead reveal" data-d="2">Vi löser det på det sätt som blir smidigast för er. Hör av er, så tittar vi tillsammans på hur det går ihop.</p>
+      <div class="facts reveal" data-d="3" style="margin-bottom:12px">
+        <div class="fact"><div class="k">Vi kommer till er</div><div class="v">Riggen på skolan</div><div class="d">Vi packar upp Valvet i en lokal på skolan och tar emot en klass i taget.</div></div>
+        <div class="fact"><div class="k">Ni kommer till oss</div><div class="v">Besök hos oss</div><div class="d">Har ni det önskemålet tittar vi tillsammans på vilken transportlösning som blir smidigast. Projektet kan stå för transporten för en del kommuner, och det avgörs i dialog med varje kommun. Besöket kombineras med science centret och aktiviteter där.</div></div>
+      </div>
+      <div class="facts reveal" data-d="3">
+        <div class="fact"><div class="k">Var</div><div class="v">Dalarna &amp; Innlandet</div><div class="d">Skolor i Dalarna, framför allt, och i Innlandet i Norge</div></div>
+        <div class="fact"><div class="k">När</div><div class="v">Hösten 2027 – 2028</div><div class="d">Turnerar till och med 31 december 2028</div></div>
+        <div class="fact"><div class="k">Vem</div><div class="v">Årskurs 8–9</div><div class="d">Ungdomsskolen klasse 9–10 i Norge. En klass per pass.</div></div>
+        <div class="fact"><div class="k">Hur länge</div><div class="v">60–90 min</div><div class="d">SYV leder den avslutande delen. Läraren behöver inte delta.</div></div>
+        <div class="fact"><div class="k">Lokal (hos er)</div><div class="v">8 × 8 m</div><div class="d">Fri golvyta, takhöjd minst 240 cm</div></div>
+        <div class="fact"><div class="k">Ström (hos er)</div><div class="v">230 V</div><div class="d">Vanligt eluttag. Resten tar vi med.</div></div>
+      </div>
+    </div>
+    <div class="rigg reveal" data-d="2">
+      <div class="plan"><img src="media/rigg-ovanifran.png" alt="Illustration av riggen snett ovanifrån: fyra valv runt ett kors av väggar" loading="lazy"></div>
+      <img class="photo" src="media/foto-riggen.jpg" alt="Riggen uppbyggd under ett test" loading="lazy">
+      <div class="cap">// Riggen: fyra valv, fyra portaler, en klass</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. DELTA -->
+<section class="delta" id="delta">
+  <div class="wrap">
+    <div class="kicker reveal">Ta emot X&amp;Y</div>
+    <h2 class="reveal" data-d="1">Vill ni vara med?</h2>
+    <p class="lead reveal" data-d="2">En väg in för alla: skolan som vill boka, SYV som vill veta mer och företaget som vill medverka. Välj vilka ni är, så hör vi av oss.</p>
+    <div class="ingangar reveal" data-d="3" role="group" aria-label="Vilka är ni?">
+      <button class="ingang" type="button" data-val="skola" aria-pressed="false"><div class="who">Skola</div><h3>Boka X&amp;Y</h3><p>Ta hem upplevelsen till er skola under turnén.</p></button>
+      <button class="ingang" type="button" data-val="syv" aria-pressed="false"><div class="who">SYV</div><h3>Använd X&amp;Y i vägledningen</h3><p>Led den avslutande delen och ta samtalet vidare med eleverna.</p></button>
+      <button class="ingang" type="button" data-val="foretag" aria-pressed="false"><div class="who">Företag</div><h3>Medverka med era yrken</h3><p>Bli det eleverna jämför med när de kliver ut ur Valvet.</p></button>
+    </div>
+    <form id="form" class="reveal">
+      <label>Vilka är ni?
+        <select name="vilka" id="vilka" required>
+          <option value="">Välj …</option>
+          <option value="skola">Skola</option>
+          <option value="syv">SYV</option>
+          <option value="foretag">Företag</option>
+          <option value="annan">Annan</option>
+        </select>
+      </label>
+      <label>Organisation<input name="organisation" autocomplete="organization" required></label>
+      <label>E-post<input type="email" name="email" autocomplete="email" required></label>
+      <label>Ort / kommun<input name="ort"></label>
+      <label class="full">Kort kommentar<textarea name="kommentar"></textarea></label>
+      <div class="full" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-fill" type="submit">Skicka intresseanmälan →</button>
+        <span class="form-msg" id="formmsg" role="status"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 7. OM MACHO -->
+<section class="macho" id="macho">
+  <div class="wrap">
+    <div class="macho-grid" style="grid-template-columns:minmax(0,760px)">
+      <div>
+        <div class="kicker reveal">Om projektet</div>
+        <h2 class="reveal" data-d="1">Macho – framtidens attraktiva arbetsplatser</h2>
+        <p class="lead reveal" data-d="2">X&amp;Y tas fram inom Macho, ett Interreg Sverige–Norge-projekt där 2047 Science Center och Vitensenteret Innlandet är projektägare. Projektet ska minska könssegregeringen på arbetsmarknaden i gränsregionen.</p>
+        <p class="lead reveal" data-d="2">Det gör det genom att synliggöra hur yrken och arbetsuppgifter kodas, och genom att stärka ungas valkompetens innan de väljer gymnasium. För vem som passar för ett yrke är inte givet. Det formas av miljön och av hur yrket beskrivs.</p>
+      </div>
+    </div>
+    <div class="logos">
+      <div class="grp"><small>Projektägare</small><div class="row"><img src="media/logo-2047.png" alt="2047 Science Center"><img src="media/logo-vitensenteret.png" alt="Vitensenteret Innlandet"></div></div>
+      <div class="grp"><small>Finansiärer</small><div class="row"><img src="media/logo-interreg.png" alt="Interreg Sverige–Norge"><img src="media/logo-region-dalarna.png" alt="Region Dalarna"><span class="txt-logo">Innlandet fylkeskommune</span></div></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">X&amp;Y · en immersiv upplevelse · utkast</div></footer>
+
+<script>
+// Avslöjanden vid scroll (en gång per element)
+(function(){
+  var els=document.querySelectorAll('.reveal,.wipe');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})
+  },{rootMargin:'0px 0px -12% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+// Tre ingångar → samma formulär
+(function(){
+  var sel=document.getElementById('vilka');
+  var btns=document.querySelectorAll('.ingang');
+  function pick(v){
+    sel.value=v;
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.val===v?'true':'false')});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){pick(b.dataset.val);document.getElementById('form').scrollIntoView({behavior:'smooth',block:'start'})})});
+  sel.addEventListener('change',function(){pick(sel.value)});
+  document.querySelectorAll('[data-ingang]').forEach(function(a){a.addEventListener('click',function(){pick(a.dataset.ingang)})});
+})();
+
+// Intresseanmälan: skickas via Formspree (samma konto som Maktspelet) till Josef, kopia till Madde.
+var FORMSPREE = "https://formspree.io/f/mjywrayp";
+var VILKA = {skola:"Skola", syv:"SYV", foretag:"Företag", annan:"Annan"};
+var FALLBACK = " Mejla josef.sjonneby@2047.nu eller madelene.stenberg@2047.nu.";
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=this, d=new FormData(f), msg=document.getElementById('formmsg'), btn=f.querySelector('button[type=submit]');
+  var vilka=VILKA[d.get('vilka')]||d.get('vilka');
+  d.set('vilka', vilka);
+  d.append('_subject', 'Intresseanmälan — X&Y — '+vilka+' — '+d.get('organisation'));
+  d.append('_replyto', d.get('email'));
+  d.append('_cc', 'madelene.stenberg@2047.nu');
+  d.append('kalla', 'X&Y landningssida');
+  if(btn) btn.disabled=true;
+  msg.textContent='> Skickar …';
+  fetch(FORMSPREE,{method:'POST',body:d,headers:{Accept:'application/json'}})
+    .then(function(r){
+      if(r.ok){ msg.textContent='> Tack! Vi har fått er anmälan och hör av oss.'; f.reset(); }
+      else { return r.json().catch(function(){return {}}).then(function(j){
+        msg.textContent='> Det gick inte att skicka'+(j.errors&&j.errors[0]?' ('+j.errors[0].message+')':'')+'.'+FALLBACK; }); }
+    })
+    .catch(function(){ msg.textContent='> Det gick inte att skicka.'+FALLBACK; })
+    .then(function(){ if(btn) btn.disabled=false; });
+});
+</script>
+</body>
+</html>
